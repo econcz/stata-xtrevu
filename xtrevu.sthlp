@@ -118,7 +118,7 @@ lead of the original one, and a forecast of the reversed series is a
 backcast of the original one. {cmd:xtrevu} thus estimates models backward
 in time, e.g. to backcast observations before the sample or to compute
 tests on the reversed series. It corresponds to {cmd:panelrev()} of the R
-package {bf:rpanelrev} 1.1.0 and to the Python and Julia packages listed in
+package {bf:rpanelrev} and to the Python and Julia packages listed in
 {ul:{bf:Remarks}}. The options {opt reverse} of {helpb xtarimau} and
 {helpb xtetsu} use the same reversal.
 
@@ -256,14 +256,13 @@ before {cmd:xtset}.
 {pstd}
 {bf:Agreement with R.} The reversed variables, the estimates and the
 predictions of the certification file {cmd:xtrevu_certification.do} agree
-with {cmd:panelrev()} of {bf:rpanelrev} 1.1.0 to every printed digit (with
+with {cmd:panelrev()} of {bf:rpanelrev} to every printed digit (with
 a relative tolerance of 1e-6, the precision of {cmd:float}
 variables).
 
 {pstd}
 {bf:Equivalents in other languages.} The same procedure is available in R
-({browse "https://github.com/econcz/rpanelrev":rpanelrev}; version 1.1.0
-is needed, which is on GitHub while CRAN has 1.0.0), Python
+({browse "https://github.com/econcz/rpanelrev":rpanelrev}), Python
 ({browse "https://github.com/econcz/pypanelrev":pypanelrev}) and Julia
 ({browse "https://github.com/econcz/PanelRev.jl":PanelRev.jl}, a port of
 rpanelrev). They give the same reversed variables, coefficients and
@@ -296,7 +295,7 @@ their equivalents in the packages {bf:rpanelauto}, {bf:pypanelauto} and
 Examples 1 to 3 show the use of {cmd:xtrevu} with Stata data. Examples 4
 and 5 reproduce {cmd:panelrev()} of R; the lines {cmd:* in R:} show the
 call of {cmd:panelrev()} that gives the same results, and the comments
-below them the results of R ({bf:rpanelrev} 1.1.0) and of
+below them the results of R ({bf:rpanelrev}) and of
 {cmd:xtrevu}.
 
         * Example 1: reversing a time series

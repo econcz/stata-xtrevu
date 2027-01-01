@@ -70,7 +70,7 @@ See [**Postestimation**](#postestimation) for the results available after `xtrev
 
 With a colon command, `xtrevu` runs *stata_cmd* on the reversed data and stores its linear prediction, residuals and standard errors of the prediction (`xb()`, `residuals()`, `stdp()`). Commands of `preestimation()` and `postestimation()` run before and after it, and every variable they create is kept. With `restore`, all these outputs are reversed back, so that they line up with the original time order. Without `replace` and `prefix()`, the data are reversed only for *stata_cmd*, in a preserved copy, and the variables of *varlist* keep their values. `xtrevu` then displays a summary of the reversal and stores it in `r()`, as `print()` of R's `panelrev()`.
 
-In a reversed series, time runs backward: a lag of a reversed variable is a lead of the original one, and a forecast of the reversed series is a backcast of the original one. `xtrevu` thus estimates models backward in time, e.g. to backcast observations before the sample or to compute tests on the reversed series. It corresponds to `panelrev()` of the R package **rpanelrev** 1.1.0 and to the Python and Julia packages listed in [**Remarks**](#remarks). The options `reverse` of [`xtarimau`](https://github.com/econcz/stata-xtarimau) and [`xtetsu`](https://github.com/econcz/stata-xtetsu) use the same reversal.
+In a reversed series, time runs backward: a lag of a reversed variable is a lead of the original one, and a forecast of the reversed series is a backcast of the original one. `xtrevu` thus estimates models backward in time, e.g. to backcast observations before the sample or to compute tests on the reversed series. It corresponds to `panelrev()` of the R package **rpanelrev** and to the Python and Julia packages listed in [**Remarks**](#remarks). The options `reverse` of [`xtarimau`](https://github.com/econcz/stata-xtarimau) and [`xtetsu`](https://github.com/econcz/stata-xtetsu) use the same reversal.
 
 ## Methods
 
@@ -122,9 +122,9 @@ The results of *stata_cmd* (`e()` or `r()`) remain after `xtrevu` (its `r()` tog
 
 **Existing variables.** With `force`, the variables of `xb()`, `residuals()` and `stdp()` are replaced, also when they are reversed variables or variables of `prefix()` (as R's `overwrite = TRUE`), and keep their storage type (a `double` variable receives a `float` prediction unless `type(double)` is given); `type()` sets the precision of the predictions. The variables of `prefix()` must not exist; `xtrevu` lists those that do, as `panelrev()` of R. Several group variables (e.g. country and sector) can be combined into one panel variable with egen group() before `xtset`.
 
-**Agreement with R.** The reversed variables, the estimates and the predictions of the certification file `xtrevu_certification.do` agree with `panelrev()` of **rpanelrev** 1.1.0 to every printed digit (with a relative tolerance of 1e-6, the precision of `float` variables).
+**Agreement with R.** The reversed variables, the estimates and the predictions of the certification file `xtrevu_certification.do` agree with `panelrev()` of **rpanelrev** to every printed digit (with a relative tolerance of 1e-6, the precision of `float` variables).
 
-**Equivalents in other languages.** The same procedure is available in R ([rpanelrev](https://github.com/econcz/rpanelrev); version 1.1.0 or later), Python ([pypanelrev](https://github.com/econcz/pypanelrev)) and Julia ([PanelRev.jl](https://github.com/econcz/PanelRev.jl), a port of rpanelrev). They give the same reversed variables, coefficients and predictions, e.g. for Example 4 (the first three firms of the Grunfeld data):
+**Equivalents in other languages.** The same procedure is available in R ([rpanelrev](https://github.com/econcz/rpanelrev)), Python ([pypanelrev](https://github.com/econcz/pypanelrev)) and Julia ([PanelRev.jl](https://github.com/econcz/PanelRev.jl), a port of rpanelrev). They give the same reversed variables, coefficients and predictions, e.g. for Example 4 (the first three firms of the Grunfeld data):
 
 > R: `panelrev(d, c("invest", "mvalue"), c("company", "year"), estimate = lm, formula = rev_invest ~ rev_mvalue, predict = c(xb = "yhat", residuals = "e", stdp = "se"), restore = TRUE)`<br>Python: `pr.panelrev(d, ["invest", "mvalue"], ["company", "year"], estimate=smf.ols, formula="rev_invest ~ rev_mvalue", predict={"xb": "yhat", "residuals": "e", "stdp": "se"}, restore=True)`<br>Julia: `panelrev(d, ["invest", "mvalue"], ["company", "year"]; estimate = lm, formula = @formula(rev_invest ~ rev_mvalue), predict = ["xb" => "yhat", "residuals" => "e", "stdp" => "se"], restore = true)`
 
@@ -132,7 +132,7 @@ Their READMEs contain similar examples with their output. The ARIMA and exponent
 
 ## Examples
 
-Examples 1 to 3 show the use of `xtrevu` with Stata data. Examples 4 and 5 reproduce `panelrev()` of R; the lines `* in R:` show the call of `panelrev()` that gives the same results, and the comments below them the results of R (**rpanelrev** 1.1.0) and of `xtrevu`.
+Examples 1 to 3 show the use of `xtrevu` with Stata data. Examples 4 and 5 reproduce `panelrev()` of R; the lines `* in R:` show the call of `panelrev()` that gives the same results, and the comments below them the results of R (**rpanelrev**) and of `xtrevu`.
 
 ```stata
 * Example 1: reversing a time series

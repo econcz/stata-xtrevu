@@ -8,7 +8,7 @@ program define xtrevu, rclass
 		reversed variables, and its predictions, residuals and standard errors
 		of the prediction are kept as variables; optionally, the outputs are
 		reversed back to the original time order. It corresponds to panelrev()
-		of the R package rpanelrev 1.1.0.
+		of the R package rpanelrev.
 
 		Author: Ilya Bolotov, MBA, Ph.D.
 		Date: 9 December 2026
